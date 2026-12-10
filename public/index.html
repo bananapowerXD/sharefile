@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password File Share</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📁 Password File Share</h1>
+      <p class="subtitle">パスワードを決めてファイルを共有。同じパスワードを入力するとダウンロードできます。</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="upload">ファイルを公開する</button>
+      <button class="tab" data-tab="download">パスワードでダウンロード</button>
+    </div>
+
+    <!-- アップロード画面 -->
+    <section id="upload" class="tab-content active">
+      <div class="card">
+        <h2>1. パスワードを決める</h2>
+        <p class="hint">このパスワードを知っている人だけがダウンロードできます。他の人と被らないようにしてください。</p>
+        <div class="password-row">
+          <input type="text" id="upload-password" placeholder="例: secret-2024-abc" autocomplete="off" spellcheck="false">
+          <button type="button" id="check-btn" class="secondary-btn">重複チェック</button>
+        </div>
+        <p id="password-status" class="status-text"></p>
+
+        <h2>2. ファイルを選択（複数可）</h2>
+        <div class="drop-zone" id="upload-drop">
+          <p>ここにファイルをドラッグ＆ドロップ<br>またはクリックして選択</p>
+          <input type="file" id="upload-files" multiple hidden>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+
+        <button id="upload-btn" class="primary-btn" disabled>公開する</button>
+        <div id="upload-status" class="status"></div>
+      </div>
+    </section>
+
+    <!-- ダウンロード画面 -->
+    <section id="download" class="tab-content">
+      <div class="card">
+        <h2>パスワードを入力</h2>
+        <div class="password-row">
+          <input type="text" id="download-password" placeholder="共有されたパスワードを入力" autocomplete="off" spellcheck="false">
+          <button type="button" id="list-btn" class="primary-btn">ファイルを表示</button>
+        </div>
+
+        <div id="download-area" class="download-area hidden">
+          <h3>ダウンロード可能なファイル</h3>
+          <ul id="download-list" class="download-list"></ul>
+        </div>
+
+        <div id="download-status" class="status"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>パスワードはサーバーに保存されます。公開するパスワードは推測されにくいものにしてください。</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
